@@ -1,0 +1,237 @@
+/* ── Header ─────────────────────────────────────────── */
+.dinner-header {
+  border-bottom: 1px solid #ffedd5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dinner-logo-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+
+.dinner-nav-btn {
+  color: #4b5563 !important;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.dinner-nav-btn:hover {
+  color: #ea580c !important;
+}
+
+.dinner-avatar {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #fdba74;
+  cursor: pointer;
+}
+
+.dinner-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fdba74;
+}
+
+.dinner-mobile-border {
+  border-top: 1px solid #ffedd5;
+}
+
+/* ── Recipe Card ─────────────────────────────────────── */
+.recipe-card {
+  border: 1px solid #ffedd5;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  background: #fff;
+}
+
+.recipe-row {
+  min-height: 500px;
+}
+
+@media (min-width: 992px) {
+  .recipe-row {
+    min-height: 750px;
+  }
+}
+
+/* ── Image Column ────────────────────────────────────── */
+.recipe-img-col {
+  height: 400px;
+}
+
+@media (min-width: 992px) {
+  .recipe-img-col {
+    height: auto;
+  }
+}
+
+.recipe-img {
+  object-fit: cover;
+}
+
+.recipe-stats {
+  backdrop-filter: blur(4px);
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ── Content Column ──────────────────────────────────── */
+.recipe-content-col {
+  overflow-y: auto;
+}
+
+.recipe-title {
+  font-size: 1.6rem;
+}
+
+@media (min-width: 768px) {
+  .recipe-title {
+    font-size: 2.2rem;
+  }
+}
+
+.recipe-xs {
+  font-size: 0.75rem;
+}
+
+/* ── Badges ──────────────────────────────────────────── */
+.recipe-badge-green {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.recipe-badge-blue {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+/* ── Action Buttons (bookmark / share) ───────────────── */
+.recipe-action-btn {
+  width: 48px;
+  height: 48px;
+  background-color: #ffedd5;
+  color: #ea580c;
+  border: none;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.recipe-action-btn:hover {
+  background-color: #fed7aa;
+}
+
+/* ── Time Warning ────────────────────────────────────── */
+.recipe-warning {
+  background-color: #fef2f2;
+  border-left: 4px solid #ef4444;
+}
+
+/* ── Tab Buttons ─────────────────────────────────────── */
+.recipe-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .recipe-tab-btn {
+    font-size: 1rem;
+    padding: 0.5rem 0.5rem;
+  }
+}
+
+.recipe-tab-btn:hover {
+  color: #374151;
+}
+
+.recipe-tab-btn.active {
+  color: #ea580c;
+  border-bottom-color: #ea580c;
+}
+
+/* ── Tab Content Panels ──────────────────────────────── */
+.recipe-tab-scroll {
+  height: 350px;
+  overflow-y: auto;
+}
+
+/* ── Ingredients ─────────────────────────────────────── */
+.recipe-ingredients-bg {
+  background: linear-gradient(135deg, #fff7ed, #fffbeb);
+}
+
+.recipe-num-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #f97316;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* ── Instructions ────────────────────────────────────── */
+.recipe-step-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #f97316;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* ── Nutrition Icons ─────────────────────────────────── */
+.recipe-nutrition-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recipe-nutrition-orange { background-color: #ffedd5; }
+.recipe-nutrition-blue   { background-color: #dbeafe; }
+.recipe-nutrition-yellow { background-color: #fef9c3; }
+.recipe-nutrition-red    { background-color: #fee2e2; }
+.recipe-nutrition-green  { background-color: #dcfce7; }
+.recipe-nutrition-pink   { background-color: #fce7f3; }
+
+/* ── Tips ────────────────────────────────────────────── */
+.recipe-tip-card {
+  background-color: #fffbeb;
+  border-left: 4px solid #fbbf24;
+}
+
+/* ── Try Another Button ──────────────────────────────── */
+.recipe-try-btn {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #fff;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.recipe-try-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}

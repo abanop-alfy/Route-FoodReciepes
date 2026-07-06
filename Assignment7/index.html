@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Days+One&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/bootstrap.min.css" />
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body
+    data-bs-spy="scroll"
+    data-bs-target="#navbar-example"
+    data-bs-offset="100"
+    tabindex="0"
+  >
+    <!--! header wrapper-->
+    <header class="bg-white dinner-header">
+      <div class="container py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <!-- Brand -->
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="dinner-logo-circle d-flex align-items-center justify-content-center"
+            >
+              <i class="fas fa-utensils text-white fs-5"></i>
+            </div>
+            <div>
+              <h1 class="fs-5 fw-bold mb-0 text-dark">What's For Dinner</h1>
+              <p class="text-muted small mb-0">Your daily meal inspiration</p>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <div class="d-none d-md-flex align-items-center gap-3">
+            <button class="btn btn-link dinner-nav-btn p-0">
+              <i class="fas fa-bookmark fs-5"></i>
+            </button>
+            <button class="btn btn-link dinner-nav-btn p-0">
+              <i class="fas fa-clock-rotate-left fs-5"></i>
+            </button>
+            <button class="btn btn-link dinner-nav-btn p-0">
+              <i class="fas fa-gear fs-5"></i>
+            </button>
+            <img
+              src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg"
+              alt="Profile"
+              class="dinner-avatar rounded-circle cursor-pointer"
+            />
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            class="btn btn-link dinner-nav-btn d-md-none p-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mobileMenu"
+            aria-expanded="false"
+          >
+            <i class="fas fa-bars fs-4"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="collapse d-md-none" id="mobileMenu">
+          <div class="mt-3 pt-3 dinner-mobile-border">
+            <div class="d-flex flex-column gap-3">
+              <button
+                class="btn btn-link dinner-nav-btn d-flex align-items-center p-0"
+              >
+                <i class="fas fa-bookmark fs-5 me-3"></i>
+                <span>Saved Recipes</span>
+              </button>
+              <button
+                class="btn btn-link dinner-nav-btn d-flex align-items-center p-0"
+              >
+                <i class="fas fa-clock-rotate-left fs-5 me-3"></i>
+                <span>Recent</span>
+              </button>
+              <button
+                class="btn btn-link dinner-nav-btn d-flex align-items-center p-0"
+              >
+                <i class="fas fa-gear fs-5 me-3"></i>
+                <span>Settings</span>
+              </button>
+              <button
+                class="btn btn-link dinner-nav-btn d-flex align-items-center p-0"
+              >
+                <img
+                  src="./images/avatar-4.jpg"
+                  alt="Profile"
+                  class="dinner-avatar-sm rounded-circle me-3"
+                />
+                <span>Profile</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!--  ! main components  -->
+    <main id="main-content" class="py-4">
+      <div class="container">
+        <section class="recipe-card rounded-4 overflow-hidden mb-4">
+          <div class="row g-0 recipe-row">
+            <!-- Image Column -->
+            <div
+              class="col-lg-5 recipe-img-col position-relative overflow-hidden"
+            >
+              <img
+                id="recipe-image"
+                class="w-100 h-100 recipe-img"
+                src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=800&auto=format&fit=crop"
+                alt="Chicken Stir-Fry"
+              />
+
+              <!-- Rating Badge -->
+              <div
+                class="position-absolute top-0 start-0 m-3 bg-white rounded-pill px-3 py-2 shadow"
+              >
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fas fa-star text-warning small"></i>
+                  <span class="fw-semibold text-dark small" id="rating-average"
+                    >4.5</span
+                  >
+                  <span class="text-muted recipe-xs" id="rating-quantity"
+                    >(324 reviews)</span
+                  >
+                </div>
+              </div>
+
+              <!-- Stats Bar -->
+              <div
+                class="position-absolute bottom-0 start-0 end-0 m-3 bg-white rounded-3 p-3 shadow recipe-stats"
+              >
+                <div class="row row-cols-3 text-center g-0">
+                  <div class="col">
+                    <span class="d-flex justify-content-center">
+                      <i class="fas fa-clock text-warning fs-4 mb-1"></i>
+                    </span>
+
+                    <p class="text-muted small mb-0">Prep Time</p>
+                    <p
+                      class="fw-bold text-dark mb-0 small"
+                      id="prep-time-display"
+                    >
+                      15 min
+                    </p>
+                  </div>
+                  <div class="col">
+                    <span class="d-flex justify-content-center">
+                      <i class="fas fa-fire-burner text-danger fs-4 mb-1"></i>
+                    </span>
+
+                    <p class="text-muted small mb-0">Cook Time</p>
+                    <p
+                      class="fw-bold text-dark mb-0 small"
+                      id="cook-time-display"
+                    >
+                      15 min
+                    </p>
+                  </div>
+                  <div class="col">
+                    <span class="d-flex justify-content-center">
+                      <i class="fas fa-users text-primary fs-4"></i>
+                    </span>
+                    <p class="text-muted small mb-0">Servings</p>
+                    <p
+                      class="fw-bold text-dark mb-0 small"
+                      id="servings-display"
+                    >
+                      4 people
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content Column -->
+            <div class="col-lg-7 p-4 p-lg-5 recipe-content-col">
+              <!-- Title + Badges + Actions -->
+              <div
+                class="d-flex flex-column flex-md-row gap-3 align-items-start justify-content-between mb-4"
+              >
+                <div>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span
+                      class="badge recipe-badge-green rounded-pill px-3 py-1"
+                      id="difficulty-badge"
+                      >Easy</span
+                    >
+                    <span
+                      class="badge recipe-badge-blue rounded-pill px-3 py-1"
+                      id="category-badge"
+                      >Asian</span
+                    >
+                  </div>
+                  <div
+                    class="fw-bold text-dark mb-1 recipe-title"
+                    id="recipe-name"
+                  ></div>
+                  <p class="text-muted mb-0" id="recipe-description">
+                    Quick and healthy stir-fry with colorful vegetables
+                  </p>
+                </div>
+                <div
+                  class="d-flex gap-2 order-first order-md-last align-self-md-center"
+                >
+                  <button
+                    class="recipe-action-btn d-flex align-items-center justify-content-center"
+                  >
+                    <i class="fas fa-bookmark"></i>
+                  </button>
+                  <button
+                    class="recipe-action-btn d-flex align-items-center justify-content-center"
+                  >
+                    <i class="fas fa-share-nodes"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Time Warning -->
+              <div
+                id="time-warning"
+                class="recipe-warning d-none mb-4 p-3 rounded-3 d-flex align-items-start"
+              >
+                <i
+                  class="fas fa-triangle-exclamation text-danger fs-5 me-3 mt-1 flex-shrink-0"
+                ></i>
+                <div>
+                  <p class="fw-semibold text-danger mb-1 small">
+                    Extended Preparation Time
+                  </p>
+                  <p class="text-danger mb-0 small">
+                    This recipe requires more than 45 minutes to prepare. Plan
+                    accordingly!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tabs Navigation -->
+              <div class="border-bottom mb-4 px-2">
+                <div class="row row-cols-4 g-0 text-center">
+                  <div class="col">
+                    <button
+                      class="recipe-tab-btn w-100 active d-flex align-items-center justify-content-center gap-1 gap-md-2"
+                      data-tab="ingredients"
+                    >
+                      <i class="fas fa-list-check flex-shrink-0"></i>
+                      <span class="text-truncate">Ingredients</span>
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button
+                      class="recipe-tab-btn w-100 d-flex align-items-center justify-content-center gap-1 gap-md-2"
+                      data-tab="instructions"
+                    >
+                      <i class="fas fa-book-open flex-shrink-0"></i>
+                      <span class="text-truncate">Instructions</span>
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button
+                      class="recipe-tab-btn w-100 d-flex align-items-center justify-content-center gap-1 gap-md-2"
+                      data-tab="nutrition"
+                    >
+                      <i class="fas fa-chart-pie flex-shrink-0"></i>
+                      <span class="text-truncate">Nutrition</span>
+                    </button>
+                  </div>
+                  <div class="col">
+                    <button
+                      class="recipe-tab-btn w-100 d-flex align-items-center justify-content-center gap-1 gap-md-2"
+                      data-tab="tips"
+                    >
+                      <i class="fas fa-lightbulb flex-shrink-0"></i>
+                      <span class="text-truncate">Chef's Tips</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ingredients Tab -->
+              <div
+                id="ingredients-tab"
+                class="tab-content-panel recipe-tab-scroll"
+              >
+                <div class="recipe-ingredients-bg rounded-3 p-4">
+                  <ul class="list-unstyled mb-0" id="ingredients-list">
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">1</div>
+                      <span class="text-secondary"
+                        >500g chicken breast, sliced</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">2</div>
+                      <span class="text-secondary">2 bell peppers, sliced</span>
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">3</div>
+                      <span class="text-secondary"
+                        >1 broccoli head, florets</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">4</div>
+                      <span class="text-secondary">2 carrots, julienned</span>
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">5</div>
+                      <span class="text-secondary"
+                        >3 tablespoons soy sauce</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">6</div>
+                      <span class="text-secondary"
+                        >2 tablespoons oyster sauce</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">7</div>
+                      <span class="text-secondary"
+                        >1 tablespoon sesame oil</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start mb-3">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">8</div>
+                      <span class="text-secondary"
+                        >2 cloves garlic, minced</span
+                      >
+                    </li>
+                    <li class="d-flex align-items-start">
+                      <div class="recipe-num-circle me-3 flex-shrink-0">9</div>
+                      <span class="text-secondary">Fresh ginger, grated</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Instructions Tab -->
+              <div
+                id="instructions-tab"
+                class="tab-content-panel recipe-tab-scroll d-none"
+              >
+                <div id="instructions-list">
+                  <div class="d-flex align-items-start mb-4">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      1
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Mix soy sauce, oyster sauce, and sesame oil for the
+                        sauce.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start mb-4">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      2
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Heat wok over high heat with oil. Cook chicken until
+                        golden, remove and set aside.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start mb-4">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      3
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Add more oil if needed. Stir-fry garlic and ginger for
+                        30 seconds.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start mb-4">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      4
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Add vegetables, starting with hardest ones (carrots,
+                        broccoli). Cook for 3-4 minutes.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start mb-4">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      5
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Return chicken to wok, add bell peppers and sauce. Toss
+                        for 2 minutes.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-start">
+                    <div
+                      class="recipe-step-box me-4 flex-shrink-0 d-flex align-items-center justify-content-center"
+                    >
+                      6
+                    </div>
+                    <div class="pt-2">
+                      <p class="text-secondary mb-0">
+                        Serve immediately over steamed rice or noodles.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nutrition Tab -->
+              <div
+                id="nutrition-tab"
+                class="tab-content-panel recipe-tab-scroll d-none"
+              >
+                <div
+                  class="row row-cols-1 row-cols-md-2 g-3"
+                  id="nutrition-list"
+                >
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-orange me-3"
+                        >
+                          <i class="fas fa-fire text-warning"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small"
+                          >Calories</span
+                        >
+                      </div>
+                      <span class="fw-bold text-dark" id="calories-value"
+                        >320 kcal</span
+                      >
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-blue me-3"
+                        >
+                          <i class="fas fa-dumbbell text-primary"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small"
+                          >Protein</span
+                        >
+                      </div>
+                      <span class="fw-bold text-dark" id="protein-value"
+                        >34g</span
+                      >
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-yellow me-3"
+                        >
+                          <i class="fas fa-wheat-awn text-warning"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small"
+                          >Carbohydrates</span
+                        >
+                      </div>
+                      <span class="fw-bold text-dark" id="carbs-value"
+                        >18g</span
+                      >
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-red me-3"
+                        >
+                          <i class="fas fa-droplet text-danger"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small">Fat</span>
+                      </div>
+                      <span class="fw-bold text-dark" id="fat-value">12g</span>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-green me-3"
+                        >
+                          <i class="fas fa-seedling text-success"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small"
+                          >Fiber</span
+                        >
+                      </div>
+                      <span class="fw-bold text-dark" id="fiber-value">5g</span>
+                    </div>
+                  </div>
+                  <div class="col">
+                    <div
+                      class="d-flex align-items-center justify-content-between p-3 bg-light rounded-3"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="recipe-nutrition-icon recipe-nutrition-pink me-3"
+                        >
+                          <i class="fas fa-cube" style="color: #ec4899"></i>
+                        </div>
+                        <span class="text-secondary fw-medium small"
+                          >Sodium</span
+                        >
+                      </div>
+                      <span class="fw-bold text-dark" id="sodium-value"
+                        >840mg</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tips Tab -->
+              <div
+                id="tips-tab"
+                class="tab-content-panel recipe-tab-scroll d-none"
+              >
+                <div id="tips-list">
+                  <div
+                    class="d-flex align-items-start p-3 recipe-tip-card rounded-3 mb-3"
+                  >
+                    <i
+                      class="fas fa-circle-check text-warning fs-5 me-3 mt-1 flex-shrink-0"
+                    ></i>
+                    <p class="text-secondary mb-0">
+                      Cut all ingredients before starting to cook
+                    </p>
+                  </div>
+                  <div
+                    class="d-flex align-items-start p-3 recipe-tip-card rounded-3 mb-3"
+                  >
+                    <i
+                      class="fas fa-circle-check text-warning fs-5 me-3 mt-1 flex-shrink-0"
+                    ></i>
+                    <p class="text-secondary mb-0">
+                      Keep heat high for authentic stir-fry texture
+                    </p>
+                  </div>
+                  <div
+                    class="d-flex align-items-start p-3 recipe-tip-card rounded-3 mb-3"
+                  >
+                    <i
+                      class="fas fa-circle-check text-warning fs-5 me-3 mt-1 flex-shrink-0"
+                    ></i>
+                    <p class="text-secondary mb-0">
+                      Don't overcrowd the wok or vegetables will steam
+                    </p>
+                  </div>
+                  <div
+                    class="d-flex align-items-start p-3 recipe-tip-card rounded-3"
+                  >
+                    <i
+                      class="fas fa-circle-check text-warning fs-5 me-3 mt-1 flex-shrink-0"
+                    ></i>
+                    <p class="text-secondary mb-0">
+                      Add cashews or peanuts for extra crunch
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Action -->
+              <div class="d-flex align-items-center gap-3 mt-4 pt-3 border-top">
+                <button
+                  id="try-another-btn"
+                  class="recipe-try-btn px-4 py-2 rounded-3 fw-semibold shadow-sm border-0"
+                  onclick="randomReciepee()"
+                >
+                  <i class="fas fa-rotate me-2"></i>Try Another Recipe
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- !footer component  -->
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>
